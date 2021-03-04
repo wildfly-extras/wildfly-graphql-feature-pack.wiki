@@ -19,7 +19,7 @@ WEB-INF/web.xml:
     </security-role>
     <login-config>
         <auth-method>BASIC</auth-method>
-        <realm-name>UDomain</realm-name>
+        <realm-name>other</realm-name>
     </login-config>
 </web-app>
 ```
@@ -27,18 +27,18 @@ WEB-INF/web.xml:
 WEB-INF/jboss-web.xml:
 ```
 <jboss-web>
-    <security-domain>UDomain</security-domain>
+    <security-domain>other</security-domain>
 </jboss-web>
 ```
 
 Setting up the security domain - using the WildFly CLI:
 ```
-/subsystem=elytron/http-authentication-factory=example-http-auth:add(http-server-mechanism-factory=global,security-domain=ApplicationDomain,mechanism-configurations=[{mechanism-name=BASIC}])
-/subsystem=undertow/application-security-domain=UDomain:add(http-authentication-factory=example-http-auth)
+/subsystem=undertow/application-security-domain=other:add(security-domain=ApplicationDomain)
 ```
 
 ## Programmatic security
-Currently, we don't integrate GraphQL with Jakarta EE security (you can't inject a `javax.security.enterprise.SecurityContext` in a GraphQL endpoint), that is on the roadmap.
+
+### Using Elytron
 If you need programmatic access to the user credentials, you may use the Elytron API inside your endpoint:
 
 ```
@@ -48,3 +48,13 @@ import org.wildfly.security.auth.server.SecurityIdentity;
 SecurityIdentity identity = SecurityDomain.getCurrent().getCurrentSecurityIdentity();
 // inspect the identity object
 ```
+
+### Using Jakarta EE Security
+
+Another option is to use the Jakarta EE Security API. This should make it possible to `@Inject` a `javax.security.enterprise.SecurityContext` into your GraphQL endpoint:
+```
+/subsystem=undertow/application-security-domain=other:write-attribute(name=enable-jacc, value=true)
+/subsystem=undertow/application-security-domain=other:write-attribute(name=integrated-jaspi, value=false)
+/subsystem=elytron/policy=jacc:add(jacc-policy={})
+```
+You might also need to declare a dependency on the `org.glassfish.soteria` module (including `services=true`) from your WAR file if you're getting an unsatisfied injection point error.
