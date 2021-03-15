@@ -51,7 +51,8 @@ galleon.sh install org.wildfly.extras.graphql:wildfly-microprofile-graphql-featu
 
 ## Installing without Galleon
 
-If you for some reason really can't use Galleon for provisioning your WildFly instance, we provide an overlay zip that you can unzip into your WildFly instance. You can download it from the GitHub releases page (should I forget to attach it to a release, let me know!).
+If you for some reason really can't use Galleon for provisioning your WildFly instance, we provide an overlay zip that you can unzip into your WildFly instance. You can download it from the GitHub releases page (should I forget to attach it to a release, let me know!). You can also build it yourself - after building the repo with Maven, it will be at `build/target/wildfly-${WILDFLY_VERSION}-mp-graphql-${FEATURE_PACK_VERSION}-overlay.zip`
+
 The overlay zip contains the necessary dependencies from the Reactive feature pack as well, so this guide assumes that you didn't install the Reactive feature pack. It also assumes you're using a 'full' WildFly, that is including the default MicroProfile APIs. And that you're using a profile with MicroProfile APIs included (`standalone-microprofile.xml`, for example)
 
 After unzipping the overlay zip, you will also need to patch your configuration file. 
