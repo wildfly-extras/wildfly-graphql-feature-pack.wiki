@@ -48,3 +48,25 @@ Then, to install the GraphQL layer:
 ```
 galleon.sh install org.wildfly.extras.graphql:wildfly-microprofile-graphql-feature-pack:1.1.0.Final --layers=microprofile-graphql --dir=wildfly
 ```
+
+## Installing without Galleon
+
+If you for some reason really can't use Galleon for provisioning your WildFly instance, we provide an overlay zip that you can unzip into your WildFly instance. You can download it from the GitHub releases page (should I forget to attach it to a release, let me know!).
+The overlay zip contains the necessary dependencies from the Reactive feature pack as well, so this guide assumes that you didn't install the Reactive feature pack. It also assumes you're using a 'full' WildFly, that is including the default MicroProfile APIs. And that you're using a profile with MicroProfile APIs included (`standalone-microprofile.xml`, for example)
+
+After unzipping the overlay zip, you will also need to patch your configuration file. 
+
+In the `<extensions>` section, add the MicroProfile GraphQL and Context Propagation extensions:
+```
+        <extension module="org.wildfly.extension.microprofile.graphql-smallrye"/>
+        <extension module="org.wildfly.extension.microprofile.context-propagation-smallrye"/>
+
+```
+
+Add the `microprofile-graphql-smallrye` and `microprofile-context-propagation-smallrye` subsystems:
+```
+        <subsystem xmlns="urn:wildfly:microprofile-graphql-smallrye:1.0"/>
+	<subsystem xmlns="urn:wildfly:microprofile-context-propagation-smallrye:1.0"/>
+```
+
+
