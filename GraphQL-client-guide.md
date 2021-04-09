@@ -30,6 +30,7 @@ If you want to use an in-VM GraphQL client (running inside a WildFly instance), 
 Dependencies: io.smallrye.graphql.client.vertx services
 ```
 
+
 # Running a standalone client
 
 This will highly depend on how you package your application, but generally, compared to the In-VM approach, you will also need to include one of the client implementation modules on your application's runtime classpath.
@@ -50,4 +51,10 @@ To use the typesafe client:
 </dependency>
 ```
 
+# Code examples
 
+Code examples for using the client can be found within the feature pack's tests:
+- Dynamic client inside WildFly: https://github.com/wildfly-extras/wildfly-graphql-feature-pack/blob/main/testsuite/client-vertx/src/test/java/org/wildfly/extras/graphql/test/client/vertx/DynamicClientInsideVMTestCase.java
+- Dynamic client standalone: https://github.com/wildfly-extras/wildfly-graphql-feature-pack/blob/main/testsuite/client-vertx/src/test/java/org/wildfly/extras/graphql/test/client/vertx/DynamicClientOutsideVMTestCase.java
+- Typesafe client inside WildFly: https://github.com/wildfly-extras/wildfly-graphql-feature-pack/blob/main/quickstart/src/test/java/org/wildfly/extras/quickstart/microprofile/graphql/test/TypesafeGraphQLClientTestCase.java
+- Typesafe client standalone: https://github.com/wildfly-extras/wildfly-graphql-feature-pack/blob/main/testsuite/client-jaxrs/src/test/java/org/wildfly/extras/graphql/test/client/jaxrs/TypesafeClientOutsideVMTestCase.java
