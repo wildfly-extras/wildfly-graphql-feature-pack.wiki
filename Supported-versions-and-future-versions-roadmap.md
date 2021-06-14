@@ -1,7 +1,7 @@
 
-| GraphQL feature pack version        | Tested WildFly versions           | Included SmallRye GraphQL | MicroProfile platform alignment  | Note |
+| GraphQL feature pack version        | Tested WildFly versions           | Included SmallRye GraphQL | MicroProfile platform alignment  | Notes / major feature additions |
 | ------------- |:-------------:| -----:|-----:|-----:|
 | 1.0.x      | 20, 21 | 1.0.17 | 3.3 | |
 | 1.1.x      | 20, 21 | 1.0.20+ | 3.3 | includes Context Propagation and Mutiny  |
 | 1.2.x      | 23 | 1.1.x | 4.0 | |
-| 1.3.x      | 23 | 1.2.x | 4.0 | expected April/May 2021 | 
+| 1.3.x      | 23 | 1.2.x | 4.0 | includes subscriptions and dynamic client | 
