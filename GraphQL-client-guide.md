@@ -58,3 +58,5 @@ Code examples for using the client can be found within the feature pack's tests:
 - Dynamic client standalone: https://github.com/wildfly-extras/wildfly-graphql-feature-pack/blob/main/testsuite/client-vertx/src/test/java/org/wildfly/extras/graphql/test/client/vertx/DynamicClientOutsideVMTestCase.java
 - Typesafe client inside WildFly: https://github.com/wildfly-extras/wildfly-graphql-feature-pack/blob/main/quickstart/src/test/java/org/wildfly/extras/quickstart/microprofile/graphql/test/TypesafeGraphQLClientTestCase.java
 - Typesafe client standalone: https://github.com/wildfly-extras/wildfly-graphql-feature-pack/blob/main/testsuite/client-jaxrs/src/test/java/org/wildfly/extras/graphql/test/client/jaxrs/TypesafeClientOutsideVMTestCase.java
+
+NOTE: In the 'outside VM' scenarios, if there is no CDI container, named configured client instances won't work. You'll need to use the programmatic builder classes only.
