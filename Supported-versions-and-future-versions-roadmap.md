@@ -10,4 +10,4 @@
 | 1.6.x      | 23, 24, 25, 26 | 1.4.3+ | 4.0 | `graphql-ws` and `graphql-transport-ws` subprotocols for webockets | 
 | 1.7.x      | 23, 24, 25, 26 | 1.5.x | 4.0 | 
 | 1.8.x      | 23, 24, 25, 26 | 1.7.x | 4.0 |
-| 2.0.x      | 27 | 2.0.x | 5.0 | Jakarta migration. Expected ~Nov 2022
+| 2.0.x      | 27 | 2.0.x | 5.0 | Jakarta migration
